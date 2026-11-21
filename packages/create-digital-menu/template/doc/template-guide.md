@@ -112,7 +112,7 @@ Required for a working site:
 | `timezone`, `currency`, `language` | Hours, prices, copy locale |
 | `delivery { enabled, fee, zones }` | Delivery fee logic |
 | `payment_methods` | Checkout display |
-| `business_hours` | Per-weekday `{ isOpen, open, close }` keyed by ISO weekdays (`mon`…`sun`) — drives the open/closed badge |
+| `business_hours` | Per-weekday `{ isOpen, open, close }` keyed by ISO weekdays (`mon`…`sun`) — drives the open/closed badge and the footer's compressed weekly schedule |
 | `seo { site_name, title, title_template, description, keywords, og_image, twitter_card, locale, json_ld }` | `<head>` + structured data |
 | `social_media`, `google_maps`, `geo { lat, lng }` | Footer links, maps, location |
 | `max_order_quantity` | Cart cap |

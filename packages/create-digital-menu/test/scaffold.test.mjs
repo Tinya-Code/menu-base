@@ -23,6 +23,7 @@ test('scaffolds the template into a new directory', () => {
   for (const file of [
     'astro.config.mjs',
     'src/pages/index.astro',
+    'src/storefront/ui/hours-groups.astro',
     'src/data/api/settings.json',
     'src/styles/tokens.css',
     'scripts/smoke.mjs',
