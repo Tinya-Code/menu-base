@@ -12,7 +12,7 @@ const pkg = JSON.parse(readFileSync(fileURLToPath(new URL('./package.json', impo
 const TEMPLATE_DIR = fileURLToPath(new URL('./template/', import.meta.url));
 
 const EXCLUDE_NAMES = new Set(['node_modules', 'dist', '.git', '.astro', '.DS_Store']);
-const isEnvFile = (name) => name === '.env' || name.startsWith('.env.');
+const isEnvFile = (name) => (name === '.env' || name.startsWith('.env.')) && name !== '.env.example';
 
 function usage() {
   console.log(`
