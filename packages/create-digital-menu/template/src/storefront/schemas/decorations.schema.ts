@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /**
- * `src/data/api/decorations.json` — decorative art layered around the menu
+ * `src/data/config/decorations.json` — decorative art layered around the menu
  * page (`menu.astro` reads `background` / `header_background` /
  * `footer_background` and passes `blocks['block-1' | 'block-3' | 'block-6']`
  * into each `menu-block`).

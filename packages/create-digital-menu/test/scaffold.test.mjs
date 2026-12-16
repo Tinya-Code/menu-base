@@ -25,6 +25,8 @@ test('scaffolds the template into a new directory', () => {
     'src/pages/index.astro',
     'src/storefront/ui/hours-groups.astro',
     'src/data/api/settings.json',
+    'src/data/config/landing.json',
+    'src/data/config/decorations.json',
     'src/styles/tokens.css',
     'scripts/smoke.mjs',
     'doc/template-guide.md',

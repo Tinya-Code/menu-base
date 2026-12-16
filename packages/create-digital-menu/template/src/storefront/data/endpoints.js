@@ -13,7 +13,8 @@
  *                                when `PUBLIC_DATA_MODE=api` is set;
  *                 - `'local'`  → always the fixture (no endpoint exists yet);
  *                 - `'remote'` → always the endpoint (ignores the env flag).
- * - `fixture`   — JSON file name under `src/data/api/` (`null` → no local origin).
+ * - `fixture`   — JSON path under `src/data/` (e.g. `'menu.json'` under `src/data/api/`
+ *                 or `'config/decorations.json'` under `src/data/config/`; `null` → no local origin).
  * - `resource`  — name on the Google Apps Script API (`null` → local-only).
  * - `schema`    — Zod contract every resolved payload must satisfy
  *                 (`null` → not held to the v2 contract, e.g. raw v1 input).
@@ -85,9 +86,9 @@ export const ENDPOINTS = {
   },
   decorations: {
     enabled: true,
-    mode: 'auto',
-    fixture: 'decorations.json',
-    resource: '/public/decorations',
+    mode: 'local',
+    fixture: 'config/decorations.json',
+    resource: null,
     schema: decorationsFileSchema,
     fallback: {
       background: 'https://picsum.photos/seed/menu-bg/400/400',
@@ -115,9 +116,9 @@ export const ENDPOINTS = {
   },
   landing: {
     enabled: true,
-    mode: 'auto',
-    fixture: 'landing.json',
-    resource: '/public/landing',
+    mode: 'local',
+    fixture: 'config/landing.json',
+    resource: null,
     schema: landingFileSchema,
     fallback: { meta: {}, blocks: [] },
   },
@@ -131,9 +132,9 @@ export const ENDPOINTS = {
   },
 };
 
-// All fixtures, bundled at build time (the storefront is statically rendered —
+// All fixtures and local config, bundled at build time (static rendering only —
 // these never reach the client bundle).
-const fixtureModules = import.meta.glob('/src/data/api/*.json', {
+const fixtureModules = import.meta.glob('/src/data/{api,config}/*.json', {
   eager: true,
   import: 'default',
 });
@@ -147,7 +148,8 @@ const fixtureModules = import.meta.glob('/src/data/api/*.json', {
  */
 export function loadFixture(fixture) {
   if (!fixture) return null;
-  return fixtureModules[`/src/data/api/${fixture}`] ?? null;
+  const key = fixture.includes('/') ? `/src/data/${fixture}` : `/src/data/api/${fixture}`;
+  return fixtureModules[key] ?? null;
 }
 
 /**
