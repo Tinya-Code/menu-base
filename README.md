@@ -31,7 +31,9 @@ node scripts/smoke.mjs         # console must report 0 problems
 
 Zones and update policy live in `packages/create-digital-menu/template/doc/template-guide.md`
 (“What to copy” + “Update zones”): **Core** = storefront code (don't edit),
-**App** = fixtures/tokens/public/smoke-data (yours; `merge=ours` protected),
+**App** = fixtures/config/tokens/public/smoke-data (`src/data/config/` for static `landing.json` &
+`decorations.json`; `src/data/api/` for dynamic data via `PUBLIC_DATA_MODE=local|api` + `PUBLIC_API_URL`;
+`merge=ours` protected in `.gitattributes` for `src/data/api/**`, `src/styles/**`, `public/**`),
 **Composition** = page wiring (manual conflicts).
 
 ## Publish (maintainers)
