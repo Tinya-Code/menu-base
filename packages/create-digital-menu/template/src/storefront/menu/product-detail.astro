@@ -275,8 +275,7 @@ const rootAttributes = {
 
 <script>
   import { cartService } from "../services/cart.service.js";
-  import { readJson, readBusinessHours } from "../utils/dom";
-  import { isOpenAt } from "../services/business-hours.service.js";
+  import { readJson } from "../utils/dom";
   import { precio } from "../utils/format.js";
   import { entryLabel } from "../utils/entry-label";
   import { OrderMessage, WhatsApp } from "../utils/whatsapp.js";
@@ -363,11 +362,6 @@ const rootAttributes = {
     // 4. Add to cart: mutate cart directly and close modal
     const addBtn = target.closest<HTMLButtonElement>("[data-add-to-cart]");
     if (addBtn && !addBtn.disabled) {
-      if (!isOpenAt(readBusinessHours())) {
-        cartService.showBusinessClosedModal();
-        return;
-      }
-
       const root = addBtn.closest("[data-product-detail]");
       if (!root) return;
 
@@ -388,24 +382,24 @@ const rootAttributes = {
       const selectedEntry =
         readJson(selectedButton ?? null, "data-entry") ?? undefined;
 
-      cartService.addItem(product, quantity, selectedEntry);
+      const proceed = () => {
+        cartService.addItem(product, quantity, selectedEntry);
 
-      const host = root.closest<HTMLElement>("[data-product-detail-host]");
-      if (host) {
-        host.hidden = true;
-        document.documentElement.style.overflow = "";
-      }
+        const host = root.closest<HTMLElement>("[data-product-detail-host]");
+        if (host) {
+          host.hidden = true;
+          document.documentElement.style.overflow = "";
+        }
+      };
+
+      if (!cartService.guardBusinessHours(proceed)) return;
+      proceed();
       return;
     }
 
     // 5. WhatsApp single-product order
     const waBtn = target.closest<HTMLButtonElement>("[data-whatsapp-order]");
     if (waBtn && !waBtn.disabled) {
-      if (!isOpenAt(readBusinessHours())) {
-        cartService.showBusinessClosedModal();
-        return;
-      }
-
       const root = waBtn.closest("[data-product-detail]");
       if (!root) return;
 
@@ -427,15 +421,20 @@ const rootAttributes = {
       const selectedEntry =
         readJson(selectedButton ?? null, "data-entry") ?? null;
 
-      WhatsApp.open(
-        phone,
-        OrderMessage.forProduct({
-          name: product.name,
-          quantity,
-          entry: selectedEntry,
-          unitsLabel: product?.price_range?.units_label,
-        }),
-      );
+      const proceed = () => {
+        WhatsApp.open(
+          phone,
+          OrderMessage.forProduct({
+            name: product.name,
+            quantity,
+            entry: selectedEntry,
+            unitsLabel: product?.price_range?.units_label,
+          }),
+        );
+      };
+
+      if (!cartService.guardBusinessHours(proceed)) return;
+      proceed();
     }
   });
 </script>

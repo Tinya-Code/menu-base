@@ -198,6 +198,7 @@ function toV2Settings(payload) {
         instagram: nonEmpty(payload.instagram),
       },
       google_maps: null,
+      strict_schedule: payload.strict_schedule !== false,
       business_hours,
       logo_url: nonEmpty(payload.logo_url),
       header_bg: null,

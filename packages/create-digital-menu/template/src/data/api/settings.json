@@ -30,6 +30,7 @@
       "instagram": "https://www.instagram.com/"
     },
     "google_maps": "https://www.google.com/maps/search/?api=1&query=-12.0464,-77.0428",
+    "strict_schedule": true,
     "business_hours": {
       "thu": {
         "isOpen": true,

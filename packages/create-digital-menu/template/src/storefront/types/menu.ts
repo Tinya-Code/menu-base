@@ -291,6 +291,7 @@ export interface RestaurantSettings {
   max_order_quantity: number;
   social_media: SocialMedia;
   google_maps?: string | null;
+  strict_schedule?: boolean;
   business_hours: BusinessHours;
   logo_url: string | null;
   /** Optional background image URL for the site header (`null` → CSS default). */

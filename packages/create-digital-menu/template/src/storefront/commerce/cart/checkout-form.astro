@@ -145,9 +145,7 @@ const fieldClass =
 
 <script>
   import { cartService } from '../../services/cart.service.js';
-  import { isOpenAt } from '../../services/business-hours.service.js';
   import { OrderMessage } from '../../utils/whatsapp.js';
-  import { readBusinessHours } from '../../utils/dom';
   import { local } from '../../utils/local-storage.js';
 
   const STORAGE_KEYS = { NAME: 'user_name', ADDRESS: 'user_address' };
@@ -226,27 +224,27 @@ const fieldClass =
 
       if (cartService.isEmpty) return;
 
-      if (!isOpenAt(readBusinessHours())) {
-        cartService.showBusinessClosedModal();
-        return;
-      }
-
       const phoneNumber = form.dataset.whatsapp;
       if (!phoneNumber) return;
 
-      local.set(STORAGE_KEYS.NAME, name);
-      if (deliveryEnabled) local.set(STORAGE_KEYS.ADDRESS, address);
+      const dispatchOrder = () => {
+        local.set(STORAGE_KEYS.NAME, name);
+        if (deliveryEnabled) local.set(STORAGE_KEYS.ADDRESS, address);
 
-      const { subtotal, deliveryFee, total, items } = cartService.snapshot;
+        const { subtotal, deliveryFee, total, items } = cartService.snapshot;
 
-      new OrderMessage({
-        template: form.dataset.whatsappTemplate || 'Hola, me gustaría ordenar:',
-        deliveryEnabled,
-      })
-        .withItems(items)
-        .withTotals({ subtotal, deliveryFee, total })
-        .withCustomer({ name, address, paymentMethod: payment })
-        .open(phoneNumber);
+        new OrderMessage({
+          template: form.dataset.whatsappTemplate || 'Hola, me gustaría ordenar:',
+          deliveryEnabled,
+        })
+          .withItems(items)
+          .withTotals({ subtotal, deliveryFee, total })
+          .withCustomer({ name, address, paymentMethod: payment })
+          .open(phoneNumber);
+      };
+
+      if (!cartService.guardBusinessHours(dispatchOrder)) return;
+      dispatchOrder();
     });
   }
 </script>

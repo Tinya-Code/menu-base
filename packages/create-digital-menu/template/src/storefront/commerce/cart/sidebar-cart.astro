@@ -197,9 +197,7 @@ const { settings = null } = Astro.props;
 
 <script>
   import { cartService } from '../../services/cart.service.js';
-  import { isOpenAt } from '../../services/business-hours.service.js';
   import { precio } from '../../utils/format.js';
-  import { readBusinessHours } from '../../utils/dom';
   import type { CartLine } from '../../types/cart';
 
   // The totals need the delivery fee and max quantity from the drawer attributes,
@@ -302,12 +300,12 @@ const { settings = null } = Astro.props;
       if (target.closest('[data-cart-clear]')) return void cartService.clear();
 
       if (target.closest('[data-cart-checkout]')) {
-        if (!isOpenAt(readBusinessHours())) {
-          cartService.showBusinessClosedModal();
-          return;
-        }
-        showCheckout = true;
-        render();
+        const openCheckout = () => {
+          showCheckout = true;
+          render();
+        };
+        if (!cartService.guardBusinessHours(openCheckout)) return;
+        openCheckout();
         return;
       }
 
